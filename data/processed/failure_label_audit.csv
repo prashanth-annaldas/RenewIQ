@@ -1,0 +1,29 @@
+event_id,turbine_id,timestamp,component,component_raw,remarks,source_sheet
+FAIL-001,T11,2016-03-03 19:00:00+00:00,generator,GENERATOR,Electric circuit error in generator,Sheet1
+FAIL-002,T06,2016-04-04 18:53:00+00:00,hydraulic,HYDRAULIC_GROUP,Error in pitch regulation,Sheet1
+FAIL-003,T07,2016-04-30 12:40:00+00:00,generator,GENERATOR_BEARING,High temperature in generator bearing (replaced sensor),Sheet1
+FAIL-004,T09,2016-06-07 16:59:00+00:00,generator,GENERATOR_BEARING,High tempemperature generator bearing,Sheet1
+FAIL-005,T07,2016-07-10 03:46:00+00:00,transformer,TRANSFORMER,High temperature transformer,Sheet1
+FAIL-006,T06,2016-07-11 19:48:00+00:00,generator,GENERATOR,Generator replaced,Sheet1
+FAIL-007,T01,2016-07-18 02:10:00+00:00,gearbox,GEARBOX,Gearbox pump damaged,Sheet1
+FAIL-008,T06,2016-07-24 17:01:00+00:00,generator,GENERATOR,Generator temperature sensor failure,Sheet1
+FAIL-009,T09,2016-08-22 18:25:00+00:00,generator,GENERATOR_BEARING,High temperature generator bearing,Sheet1
+FAIL-010,T07,2016-08-23 02:21:00+00:00,transformer,TRANSFORMER,High temperature transformer. Transformer refrigeration repaired,Sheet1
+FAIL-011,T06,2016-09-04 08:08:00+00:00,generator,GENERATOR,High temperature generator error,Sheet1
+FAIL-012,T06,2016-10-02 17:08:00+00:00,generator,GENERATOR,Refrigeration system and temperature sensors in generator replaced,Sheet1
+FAIL-013,T09,2016-10-11 08:06:00+00:00,gearbox,GEARBOX,Gearbox repaired,Sheet1
+FAIL-014,T09,2016-10-17 09:19:00+00:00,generator,GENERATOR_BEARING,Generator bearings replaced,Sheet1
+FAIL-015,T11,2016-10-17 17:44:00+00:00,hydraulic,HYDRAULIC_GROUP,Hydraulic group error in the brake circuit,Sheet1
+FAIL-016,T06,2016-10-27 16:26:00+00:00,generator,GENERATOR,Generator replaced,Sheet1
+FAIL-017,T09,2017-01-25 12:55:00+00:00,generator,GENERATOR_BEARING,Generator bearings replaced,Sheet1
+FAIL-018,T11,2017-04-26 18:06:00+00:00,hydraulic,HYDRAULIC_GROUP,Hydraulic group error in the brake circuit,Sheet1
+FAIL-019,T07,2017-06-17 11:35:00+00:00,hydraulic,HYDRAULIC_GROUP,Oil leakage in Hub,Sheet1
+FAIL-020,T01,2017-08-11 13:14:00+00:00,transformer,TRANSFORMER,Transformer fan damaged,Sheet1
+FAIL-021,T06,2017-08-19 09:47:00+00:00,hydraulic,HYDRAULIC_GROUP,Oil leakage in Hub,Sheet1
+FAIL-022,T07,2017-08-20 06:08:00+00:00,generator,GENERATOR_BEARING,Generator bearings damaged,Sheet1
+FAIL-023,T07,2017-08-21 14:47:00+00:00,generator,GENERATOR,Generator damaged,Sheet1
+FAIL-024,T11,2017-09-12 15:30:00+00:00,hydraulic,HYDRAULIC_GROUP,Hydraulic group error in the brake circuit,Sheet1
+FAIL-025,T09,2017-09-16 15:46:00+00:00,hydraulic,HYDRAULIC_GROUP,Pitch position error related GH,Sheet1
+FAIL-026,T06,2017-10-17 08:38:00+00:00,gearbox,GEARBOX,Gearbox bearings damaged,Sheet1
+FAIL-027,T09,2017-10-18 08:32:00+00:00,gearbox,GEARBOX,Gearbox noise,Sheet1
+FAIL-028,T07,2017-10-19 10:11:00+00:00,hydraulic,HYDRAULIC_GROUP,Oil leakage in Hub,Sheet1

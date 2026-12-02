@@ -1,0 +1,28 @@
+{
+  "total_rows": 28,
+  "exact_duplicates": 0,
+  "invalid_timestamps": 0,
+  "unknown_components": [],
+  "turbines": {
+    "T06": 8,
+    "T07": 7,
+    "T09": 7,
+    "T11": 4,
+    "T01": 2
+  },
+  "raw_component_counts": {
+    "HYDRAULIC_GROUP": 8,
+    "GENERATOR": 7,
+    "GENERATOR_BEARING": 6,
+    "GEARBOX": 4,
+    "TRANSFORMER": 3
+  },
+  "canonical_component_counts": {
+    "generator": 13,
+    "hydraulic": 8,
+    "gearbox": 4,
+    "transformer": 3
+  },
+  "min_timestamp": "2016-03-03T19:00:00+00:00",
+  "max_timestamp": "2017-10-19T10:11:00+00:00"
+}
