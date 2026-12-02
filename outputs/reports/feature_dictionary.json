@@ -1,0 +1,1782 @@
+[
+  {
+    "feature_name": "time_stamp",
+    "dtype": "datetime64[ns]",
+    "description": "10-minute SCADA timestamp (anonymized per event file)",
+    "unit": "datetime",
+    "calculation_method": "parsed_datetime",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "asset_id",
+    "dtype": "int64",
+    "description": "Anonymized wind turbine identifier",
+    "unit": "categorical_id",
+    "calculation_method": "preserved_raw_identifier",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "id",
+    "dtype": "int64",
+    "description": "Sequential timestamp row ID within event file",
+    "unit": "integer_id",
+    "calculation_method": "preserved_raw_identifier",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "train_test",
+    "dtype": "object",
+    "description": "CARE benchmark split indicator ('train' vs 'prediction')",
+    "unit": "text_label",
+    "calculation_method": "preserved_raw_label",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "status_type_id",
+    "dtype": "int64",
+    "description": "Turbine status (0=Normal, 1=Derated, 2=Idling, 3=Service, 4=Downtime, 5=Other)",
+    "unit": "categorical_code",
+    "calculation_method": "preserved_raw_label",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "sensor_0_avg",
+    "dtype": "float64",
+    "description": "Ambient temperature (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_1_avg",
+    "dtype": "float64",
+    "description": "Wind absolute direction (10-min avg)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "replaced_by_circular_sin_cos_encoding"
+  },
+  {
+    "feature_name": "sensor_2_avg",
+    "dtype": "float64",
+    "description": "Wind relative direction (10-min avg)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "replaced_by_circular_sin_cos_encoding"
+  },
+  {
+    "feature_name": "wind_speed_3_avg",
+    "dtype": "float64",
+    "description": "Windspeed (10-min avg)",
+    "unit": "m/s",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_4_avg",
+    "dtype": "float64",
+    "description": "Estimated windspeed (10-min avg)",
+    "unit": "m/s",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9979 with wind_speed_3_avg)"
+  },
+  {
+    "feature_name": "wind_speed_3_max",
+    "dtype": "float64",
+    "description": "Windspeed (10-min max)",
+    "unit": "m/s",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_min",
+    "dtype": "float64",
+    "description": "Windspeed (10-min min)",
+    "unit": "m/s",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_std",
+    "dtype": "float64",
+    "description": "Windspeed (10-min std)",
+    "unit": "m/s",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_5_avg",
+    "dtype": "float64",
+    "description": "Pitch angle (10-min avg)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "replaced_by_circular_sin_cos_encoding"
+  },
+  {
+    "feature_name": "sensor_5_max",
+    "dtype": "float64",
+    "description": "Pitch angle (10-min max)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_5_min",
+    "dtype": "float64",
+    "description": "Pitch angle (10-min min)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_5_std",
+    "dtype": "float64",
+    "description": "Pitch angle (10-min std)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_6_avg",
+    "dtype": "float64",
+    "description": "Temperature in the hub controller (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_7_avg",
+    "dtype": "float64",
+    "description": "Temperature in the top nacelle controller (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_8_avg",
+    "dtype": "float64",
+    "description": "Temperature in the choke coils on the VCS-section (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_9_avg",
+    "dtype": "float64",
+    "description": "Temperature on the VCP-board (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_10_avg",
+    "dtype": "float64",
+    "description": "Temperature in the VCS cooling water (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_11_avg",
+    "dtype": "float64",
+    "description": "Temperature in gearbox bearing on high speed shaft (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_12_avg",
+    "dtype": "float64",
+    "description": "Temperature oil in gearbox (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_13_avg",
+    "dtype": "float64",
+    "description": "Temperature in generator bearing 2 (Drive End) (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_14_avg",
+    "dtype": "float64",
+    "description": "Temperature in generator bearing 1 (Non-Drive End) (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_15_avg",
+    "dtype": "float64",
+    "description": "Temperature inside generator in stator windings phase 1 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_16_avg",
+    "dtype": "float64",
+    "description": "Temperature inside generator in stator windings phase 2 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9981 with sensor_15_avg)"
+  },
+  {
+    "feature_name": "sensor_17_avg",
+    "dtype": "float64",
+    "description": "Temperature inside generator in stator windings phase 3 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9985 with sensor_16_avg)"
+  },
+  {
+    "feature_name": "sensor_18_avg",
+    "dtype": "float64",
+    "description": "Generator rpm in latest period (10-min avg)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9994 with sensor_52_avg)"
+  },
+  {
+    "feature_name": "sensor_18_max",
+    "dtype": "float64",
+    "description": "Generator rpm in latest period (10-min max)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_18_min",
+    "dtype": "float64",
+    "description": "Generator rpm in latest period (10-min min)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_18_std",
+    "dtype": "float64",
+    "description": "Generator rpm in latest period (10-min std)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_19_avg",
+    "dtype": "float64",
+    "description": "Temperature in the split ring chamber (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_20_avg",
+    "dtype": "float64",
+    "description": "Temperature in the busbar section (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_21_avg",
+    "dtype": "float64",
+    "description": "Temperature measured by the IGBT-driver on the grid side inverter (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_22_avg",
+    "dtype": "float64",
+    "description": "Actual phase displacement (10-min avg)",
+    "unit": "dimensionless",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_23_avg",
+    "dtype": "float64",
+    "description": "Averaged current in phase 1 (10-min avg)",
+    "unit": "A",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9992 with power_30_avg)"
+  },
+  {
+    "feature_name": "sensor_24_avg",
+    "dtype": "float64",
+    "description": "Averaged current in phase 2 (10-min avg)",
+    "unit": "A",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9998 with sensor_23_avg)"
+  },
+  {
+    "feature_name": "sensor_25_avg",
+    "dtype": "float64",
+    "description": "Averaged current in phase 3 (10-min avg)",
+    "unit": "A",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9999 with sensor_23_avg)"
+  },
+  {
+    "feature_name": "sensor_26_avg",
+    "dtype": "float64",
+    "description": "Grid frequency (10-min avg)",
+    "unit": "Hz",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "reactive_power_27_avg",
+    "dtype": "float64",
+    "description": "Possible grid capacitive reactive power (10-min avg)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "reactive_power_27_max",
+    "dtype": "float64",
+    "description": "Possible grid capacitive reactive power (10-min max)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "reactive_power_27_min",
+    "dtype": "float64",
+    "description": "Possible grid capacitive reactive power (10-min min)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "reactive_power_27_std",
+    "dtype": "float64",
+    "description": "Possible grid capacitive reactive power (10-min std)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "reactive_power_28_avg",
+    "dtype": "float64",
+    "description": "Possible grid inductive reactive power (10-min avg)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9872 with reactive_power_27_avg)"
+  },
+  {
+    "feature_name": "reactive_power_28_max",
+    "dtype": "float64",
+    "description": "Possible grid inductive reactive power (10-min max)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "reactive_power_28_min",
+    "dtype": "float64",
+    "description": "Possible grid inductive reactive power (10-min min)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9919 with reactive_power_27_max)"
+  },
+  {
+    "feature_name": "reactive_power_28_std",
+    "dtype": "float64",
+    "description": "Possible grid inductive reactive power (10-min std)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_29_avg",
+    "dtype": "float64",
+    "description": "Possible grid active power (10-min avg)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_29_max",
+    "dtype": "float64",
+    "description": "Possible grid active power (10-min max)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_29_min",
+    "dtype": "float64",
+    "description": "Possible grid active power (10-min min)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_29_std",
+    "dtype": "float64",
+    "description": "Possible grid active power (10-min std)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg",
+    "dtype": "float64",
+    "description": "Grid power (10-min avg)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_max",
+    "dtype": "float64",
+    "description": "Grid power (10-min max)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_min",
+    "dtype": "float64",
+    "description": "Grid power (10-min min)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_std",
+    "dtype": "float64",
+    "description": "Grid power (10-min std)",
+    "unit": "kW",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_31_avg",
+    "dtype": "float64",
+    "description": "Grid reactive power (10-min avg)",
+    "unit": "kVAr",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_32_avg",
+    "dtype": "float64",
+    "description": "Averaged voltage in phase 1 (10-min avg)",
+    "unit": "V",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_33_avg",
+    "dtype": "float64",
+    "description": "Averaged voltage in phase 2 (10-min avg)",
+    "unit": "V",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_34_avg",
+    "dtype": "float64",
+    "description": "Averaged voltage in phase 3 (10-min avg)",
+    "unit": "V",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_35_avg",
+    "dtype": "float64",
+    "description": "Temperature measured by the IGBT-driver on the rotor side inverter phase1 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9855 with sensor_21_avg)"
+  },
+  {
+    "feature_name": "sensor_36_avg",
+    "dtype": "float64",
+    "description": "Temperature measured by the IGBT-driver on the rotor side inverter phase2 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9847 with sensor_35_avg)"
+  },
+  {
+    "feature_name": "sensor_37_avg",
+    "dtype": "float64",
+    "description": "Temperature measured by the IGBT-driver on the rotor side inverter phase3 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9846 with sensor_36_avg)"
+  },
+  {
+    "feature_name": "sensor_38_avg",
+    "dtype": "float64",
+    "description": "Temperature in HV transformer phase L1 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_39_avg",
+    "dtype": "float64",
+    "description": "Temperature in HV transformer phase L2 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_40_avg",
+    "dtype": "float64",
+    "description": "Temperature in HV transformer phase L3 (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_41_avg",
+    "dtype": "float64",
+    "description": "Temperature oil in hydraulic group (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_42_avg",
+    "dtype": "float64",
+    "description": "Nacelle direction (10-min avg)",
+    "unit": "\u00b0",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "replaced_by_circular_sin_cos_encoding"
+  },
+  {
+    "feature_name": "sensor_43_avg",
+    "dtype": "float64",
+    "description": "Nacelle temperature (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_44",
+    "dtype": "float64",
+    "description": "Active power - generator disconnected (10-min average)",
+    "unit": "Wh",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_45",
+    "dtype": "float64",
+    "description": "Active power - generator connected in delta (10-min average)",
+    "unit": "Wh",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=1.0000 with power_30_avg)"
+  },
+  {
+    "feature_name": "sensor_47",
+    "dtype": "float64",
+    "description": "Reactive power - generator disconnected (10-min average)",
+    "unit": "VArh",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_48",
+    "dtype": "float64",
+    "description": "Reactive power - generator connected in delta (10-min average)",
+    "unit": "VArh",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9990 with sensor_31_avg)"
+  },
+  {
+    "feature_name": "sensor_50",
+    "dtype": "float64",
+    "description": "Total active power (10-min average)",
+    "unit": "Wh",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=1.0000 with power_30_avg)"
+  },
+  {
+    "feature_name": "sensor_51",
+    "dtype": "float64",
+    "description": "Total reactive power (10-min average)",
+    "unit": "VArh",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=1.0000 with sensor_31_avg)"
+  },
+  {
+    "feature_name": "sensor_52_avg",
+    "dtype": "float64",
+    "description": "Rotor rpm (10-min avg)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_max",
+    "dtype": "float64",
+    "description": "Rotor rpm (10-min max)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9992 with sensor_18_max)"
+  },
+  {
+    "feature_name": "sensor_52_min",
+    "dtype": "float64",
+    "description": "Rotor rpm (10-min min)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9987 with sensor_18_min)"
+  },
+  {
+    "feature_name": "sensor_52_std",
+    "dtype": "float64",
+    "description": "Rotor rpm (10-min std)",
+    "unit": "rpm",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9928 with sensor_18_std)"
+  },
+  {
+    "feature_name": "sensor_53_avg",
+    "dtype": "float64",
+    "description": "Temperature in the nose cone (10-min avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "raw_10min_scada_with_small_gap_linear_interp (limit<=3)",
+    "feature_origin": "original",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "event_id",
+    "dtype": "int64",
+    "description": "Event dataset file identifier",
+    "unit": "categorical_id",
+    "calculation_method": "derived_from_filename",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "event_label",
+    "dtype": "object",
+    "description": "Event ground-truth label ('anomaly' or 'normal') from event_info.csv",
+    "unit": "text_label",
+    "calculation_method": "joined_from_event_info",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "event_description",
+    "dtype": "object",
+    "description": "Root-cause description for anomaly events (or 'normal_operation')",
+    "unit": "text_label",
+    "calculation_method": "joined_from_event_info",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "in_event_window",
+    "dtype": "int8",
+    "description": "Binary flag (1 if time_stamp is within [event_start, event_end], else 0)",
+    "unit": "binary (0/1)",
+    "calculation_method": "interval_membership",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "has_extreme_physical_flag",
+    "dtype": "int8",
+    "description": "Audit flag (1 if any sensor exceeds conservative physical limits; values preserved)",
+    "unit": "binary (0/1)",
+    "calculation_method": "physical_bound_audit",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "split_80_20",
+    "dtype": "object",
+    "description": "Chronological 80% train / 20% test split per (asset_id, event_id)",
+    "unit": "text_label",
+    "calculation_method": "chronological_80_20_per_event",
+    "feature_origin": "metadata_or_label",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "metadata_identifier_or_label"
+  },
+  {
+    "feature_name": "sensor_1_avg_sin",
+    "dtype": "float32",
+    "description": "Circular sine encoding of Wind absolute direction (sensor_1_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "sine(deg2rad(sensor_1_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_1_avg_cos",
+    "dtype": "float32",
+    "description": "Circular cosine encoding of Wind absolute direction (sensor_1_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "cosine(deg2rad(sensor_1_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_2_avg_sin",
+    "dtype": "float32",
+    "description": "Circular sine encoding of Wind relative direction (sensor_2_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "sine(deg2rad(sensor_2_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_2_avg_cos",
+    "dtype": "float32",
+    "description": "Circular cosine encoding of Wind relative direction (sensor_2_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "cosine(deg2rad(sensor_2_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_5_avg_sin",
+    "dtype": "float32",
+    "description": "Circular sine encoding of Pitch angle (sensor_5_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "sine(deg2rad(sensor_5_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_5_avg_cos",
+    "dtype": "float32",
+    "description": "Circular cosine encoding of Pitch angle (sensor_5_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "cosine(deg2rad(sensor_5_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_42_avg_sin",
+    "dtype": "float32",
+    "description": "Circular sine encoding of Nacelle direction (sensor_42_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "sine(deg2rad(sensor_42_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_42_avg_cos",
+    "dtype": "float32",
+    "description": "Circular cosine encoding of Nacelle direction (sensor_42_avg)",
+    "unit": "unitless [-1, 1]",
+    "calculation_method": "cosine(deg2rad(sensor_42_avg))",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Windspeed (wind_speed_3_avg)",
+    "unit": "m/s",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Windspeed (wind_speed_3_avg)",
+    "unit": "m/s",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Windspeed (wind_speed_3_avg)",
+    "unit": "m/s",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Windspeed (wind_speed_3_avg)",
+    "unit": "m/s",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Grid power (power_30_avg)",
+    "unit": "kW",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Grid power (power_30_avg)",
+    "unit": "kW",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Grid power (power_30_avg)",
+    "unit": "kW",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Grid power (power_30_avg)",
+    "unit": "kW",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Rotor rpm (sensor_52_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Rotor rpm (sensor_52_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Rotor rpm (sensor_52_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Rotor rpm (sensor_52_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_18_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Generator rpm in latest period (sensor_18_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9996 with sensor_52_avg_roll1h_mean)"
+  },
+  {
+    "feature_name": "sensor_18_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Generator rpm in latest period (sensor_18_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9963 with sensor_52_avg_roll1h_std)"
+  },
+  {
+    "feature_name": "sensor_18_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Generator rpm in latest period (sensor_18_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9999 with sensor_52_avg_roll6h_mean)"
+  },
+  {
+    "feature_name": "sensor_18_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Generator rpm in latest period (sensor_18_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9992 with sensor_52_avg_roll6h_std)"
+  },
+  {
+    "feature_name": "sensor_11_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature in gearbox bearing on high speed shaft (sensor_11_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9866 with sensor_11_avg)"
+  },
+  {
+    "feature_name": "sensor_11_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature in gearbox bearing on high speed shaft (sensor_11_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_11_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature in gearbox bearing on high speed shaft (sensor_11_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_11_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature in gearbox bearing on high speed shaft (sensor_11_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_12_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature oil in gearbox (sensor_12_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9869 with sensor_12_avg)"
+  },
+  {
+    "feature_name": "sensor_12_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature oil in gearbox (sensor_12_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_12_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature oil in gearbox (sensor_12_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_12_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature oil in gearbox (sensor_12_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_13_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature in generator bearing 2 (Drive End) (sensor_13_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9913 with sensor_13_avg)"
+  },
+  {
+    "feature_name": "sensor_13_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature in generator bearing 2 (Drive End) (sensor_13_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_13_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature in generator bearing 2 (Drive End) (sensor_13_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_13_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature in generator bearing 2 (Drive End) (sensor_13_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_14_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature in generator bearing 1 (Non-Drive End) (sensor_14_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9915 with sensor_14_avg)"
+  },
+  {
+    "feature_name": "sensor_14_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature in generator bearing 1 (Non-Drive End) (sensor_14_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_14_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature in generator bearing 1 (Non-Drive End) (sensor_14_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_14_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature in generator bearing 1 (Non-Drive End) (sensor_14_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_15_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature inside generator in stator windings phase 1 (sensor_15_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9915 with sensor_17_avg)"
+  },
+  {
+    "feature_name": "sensor_15_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature inside generator in stator windings phase 1 (sensor_15_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_15_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature inside generator in stator windings phase 1 (sensor_15_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_15_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature inside generator in stator windings phase 1 (sensor_15_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_38_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature in HV transformer phase L1 (sensor_38_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9917 with sensor_38_avg)"
+  },
+  {
+    "feature_name": "sensor_38_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature in HV transformer phase L1 (sensor_38_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_38_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature in HV transformer phase L1 (sensor_38_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_38_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature in HV transformer phase L1 (sensor_38_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_41_avg_roll1h_mean",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling mean of Temperature oil in hydraulic group (sensor_41_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9915 with sensor_41_avg)"
+  },
+  {
+    "feature_name": "sensor_41_avg_roll1h_std",
+    "dtype": "float32",
+    "description": "Causal roll1h rolling std of Temperature oil in hydraulic group (sensor_41_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=6, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_41_avg_roll6h_mean",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling mean of Temperature oil in hydraulic group (sensor_41_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).mean()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_41_avg_roll6h_std",
+    "dtype": "float32",
+    "description": "Causal roll6h rolling std of Temperature oil in hydraulic group (sensor_41_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) causal rolling(window=36, min_periods=1).std()",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Windspeed (wind_speed_3_avg)",
+    "unit": "m/s",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_3_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Windspeed (wind_speed_3_avg)",
+    "unit": "m/s",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Grid power (power_30_avg)",
+    "unit": "kW",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "power_30_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Grid power (power_30_avg)",
+    "unit": "kW",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Rotor rpm (sensor_52_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_52_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Rotor rpm (sensor_52_avg)",
+    "unit": "rpm",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_11_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature in gearbox bearing on high speed shaft (sensor_11_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_11_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature in gearbox bearing on high speed shaft (sensor_11_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_12_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature oil in gearbox (sensor_12_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_12_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature oil in gearbox (sensor_12_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_13_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature in generator bearing 2 (Drive End) (sensor_13_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_13_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature in generator bearing 2 (Drive End) (sensor_13_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_14_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature in generator bearing 1 (Non-Drive End) (sensor_14_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_14_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature in generator bearing 1 (Non-Drive End) (sensor_14_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_15_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature inside generator in stator windings phase 1 (sensor_15_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_15_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature inside generator in stator windings phase 1 (sensor_15_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_38_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature in HV transformer phase L1 (sensor_38_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_38_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature in HV transformer phase L1 (sensor_38_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_41_avg_diff_10m",
+    "dtype": "float32",
+    "description": "Causal 10m rate of change of Temperature oil in hydraulic group (sensor_41_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=1).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "sensor_41_avg_diff_1h",
+    "dtype": "float32",
+    "description": "Causal 1h rate of change of Temperature oil in hydraulic group (sensor_41_avg)",
+    "unit": "\u00b0C",
+    "calculation_method": "per-(asset_id, event_id) diff(periods=6).fillna(0.0)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "gearbox_oil_minus_ambient",
+    "dtype": "float32",
+    "description": "Gearbox oil temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_12_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "gearbox_bearing_minus_oil",
+    "dtype": "float32",
+    "description": "Gearbox HSS bearing temp minus gearbox oil temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_11_avg - sensor_12_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "gen_bearing_de_minus_ambient",
+    "dtype": "float32",
+    "description": "Generator bearing 2 (DE) temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_13_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "gen_bearing_nde_minus_ambient",
+    "dtype": "float32",
+    "description": "Generator bearing 1 (NDE) temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_14_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "gen_bearing_de_nde_diff",
+    "dtype": "float32",
+    "description": "Generator bearing DE minus NDE temperature difference",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_13_avg - sensor_14_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "stator_ph1_minus_ambient",
+    "dtype": "float32",
+    "description": "Generator stator phase 1 temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_15_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9821 with sensor_15_avg)"
+  },
+  {
+    "feature_name": "hv_transformer_l1_minus_ambient",
+    "dtype": "float32",
+    "description": "HV transformer phase L1 temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_38_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "hydraulic_oil_minus_ambient",
+    "dtype": "float32",
+    "description": "Hydraulic oil temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_41_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "nacelle_minus_ambient",
+    "dtype": "float32",
+    "description": "Nacelle temp minus ambient temp",
+    "unit": "\u00b0C",
+    "calculation_method": "sensor_43_avg - sensor_0_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "stator_phase_temp_spread",
+    "dtype": "float32",
+    "description": "Max minus min across generator stator winding phases 1-3",
+    "unit": "\u00b0C",
+    "calculation_method": "max(s15,s16,s17) - min(s15,s16,s17)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "hv_transformer_phase_temp_spread",
+    "dtype": "float32",
+    "description": "Max minus min across HV transformer phases L1-L3",
+    "unit": "\u00b0C",
+    "calculation_method": "max(s38,s39,s40) - min(s38,s39,s40)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "expected_power_from_wind",
+    "dtype": "float32",
+    "description": "Expected grid power from empirical 0.5 m/s median curve",
+    "unit": "kW (scaled)",
+    "calculation_method": "np.interp on train status_type_id==0 binned median curve",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": false,
+    "exclusion_reason": "collinear_with_higher_priority_feature (corr=0.9968 with power_29_avg)"
+  },
+  {
+    "feature_name": "power_curve_residual",
+    "dtype": "float32",
+    "description": "Actual grid power minus expected power from wind",
+    "unit": "kW (scaled)",
+    "calculation_method": "power_30_avg - expected_power_from_wind",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "abs_power_curve_residual",
+    "dtype": "float32",
+    "description": "Absolute deviation from expected wind-power curve",
+    "unit": "kW (scaled)",
+    "calculation_method": "abs(power_30_avg - expected_power_from_wind)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "wind_speed_anemometer_diff",
+    "dtype": "float32",
+    "description": "Measured wind speed minus estimated wind speed",
+    "unit": "m/s",
+    "calculation_method": "wind_speed_3_avg - wind_speed_4_avg",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "active_to_possible_power_ratio",
+    "dtype": "float32",
+    "description": "Ratio of actual grid power to possible grid active power",
+    "unit": "ratio",
+    "calculation_method": "clip(power_30_avg / max(power_29_avg, 0.01), -0.5, 2.0) when >0.01 else 0",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "drivetrain_speed_ratio",
+    "dtype": "float32",
+    "description": "Generator RPM divided by rotor RPM (effective gearbox ratio proxy)",
+    "unit": "ratio",
+    "calculation_method": "clip(sensor_18_avg / sensor_52_avg, 0, 500) when rotor_rpm > 1 else 0",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "current_phase_imbalance_std",
+    "dtype": "float32",
+    "description": "Standard deviation across phase 1-3 currents",
+    "unit": "A",
+    "calculation_method": "std(sensor_23_avg, sensor_24_avg, sensor_25_avg)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  },
+  {
+    "feature_name": "voltage_phase_imbalance_std",
+    "dtype": "float32",
+    "description": "Standard deviation across phase 1-3 voltages",
+    "unit": "V",
+    "calculation_method": "std(sensor_32_avg, sensor_33_avg, sensor_34_avg)",
+    "feature_origin": "engineered",
+    "selected_for_scaled_ml_input": true,
+    "exclusion_reason": null
+  }
+]
