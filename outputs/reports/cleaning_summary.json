@@ -1,0 +1,476 @@
+{
+  "wind_farm": "Wind Farm A",
+  "files_processed": 22,
+  "max_interpolation_gap_steps": 3,
+  "rows_raw_total": 1196747,
+  "rows_removed_exact_duplicates": 0,
+  "rows_removed_invalid_timestamps": 0,
+  "rows_retained_total": 1196747,
+  "infinite_values_replaced_with_nan": 0,
+  "missing_cells_before_interpolation": 40,
+  "missing_cells_interpolated": 40,
+  "missing_cells_remaining_after_interpolation": 0,
+  "dropped_columns": {
+    "sensor_31_min": "Documented unscaled kVAr mismatch vs normalized sensor_31_avg",
+    "sensor_31_max": "Documented unscaled kVAr mismatch vs normalized sensor_31_avg",
+    "sensor_31_std": "Documented unscaled kVAr mismatch vs normalized sensor_31_avg",
+    "sensor_46": "Zero-variance constant column across all files in wind farm",
+    "sensor_49": "Zero-variance constant column across all files in wind farm"
+  },
+  "physical_limit_flags_counts": {
+    "sensor_14_avg": 3839,
+    "sensor_13_avg": 975,
+    "sensor_16_avg": 425,
+    "sensor_15_avg": 373,
+    "sensor_17_avg": 373,
+    "wind_speed_3_max": 77,
+    "sensor_19_avg": 23,
+    "sensor_26_avg": 1
+  },
+  "per_file_audit": [
+    {
+      "file_name": "0.csv",
+      "event_id": 0,
+      "asset_ids": [
+        0
+      ],
+      "rows_raw": 54986,
+      "rows_retained": 54986,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 6,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6
+      }
+    },
+    {
+      "file_name": "3.csv",
+      "event_id": 3,
+      "asset_ids": [
+        10
+      ],
+      "rows_raw": 55487,
+      "rows_retained": 55487,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 4,
+      "missing_interpolated": 4,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 834,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 142,
+        "sensor_14_avg": 692
+      }
+    },
+    {
+      "file_name": "10.csv",
+      "event_id": 10,
+      "asset_ids": [
+        10
+      ],
+      "rows_raw": 53592,
+      "rows_retained": 53592,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 6,
+      "missing_interpolated": 6,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 834,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 142,
+        "sensor_14_avg": 692
+      }
+    },
+    {
+      "file_name": "13.csv",
+      "event_id": 13,
+      "asset_ids": [
+        21
+      ],
+      "rows_raw": 54010,
+      "rows_retained": 54010,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 140,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 103,
+        "sensor_14_avg": 103,
+        "sensor_15_avg": 103,
+        "sensor_16_avg": 129,
+        "sensor_17_avg": 103,
+        "sensor_19_avg": 23,
+        "sensor_26_avg": 1
+      }
+    },
+    {
+      "file_name": "14.csv",
+      "event_id": 14,
+      "asset_ids": [
+        13
+      ],
+      "rows_raw": 54197,
+      "rows_retained": 54197,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 4,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 4
+      }
+    },
+    {
+      "file_name": "17.csv",
+      "event_id": 17,
+      "asset_ids": [
+        10
+      ],
+      "rows_raw": 55090,
+      "rows_retained": 55090,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 6,
+      "missing_interpolated": 6,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 709,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 17,
+        "sensor_14_avg": 692
+      }
+    },
+    {
+      "file_name": "22.csv",
+      "event_id": 22,
+      "asset_ids": [
+        21
+      ],
+      "rows_raw": 53036,
+      "rows_retained": 53036,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 116,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 90,
+        "sensor_14_avg": 90,
+        "sensor_15_avg": 90,
+        "sensor_16_avg": 116,
+        "sensor_17_avg": 90
+      }
+    },
+    {
+      "file_name": "24.csv",
+      "event_id": 24,
+      "asset_ids": [
+        0
+      ],
+      "rows_raw": 55003,
+      "rows_retained": 55003,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 9,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6,
+        "sensor_14_avg": 3
+      }
+    },
+    {
+      "file_name": "25.csv",
+      "event_id": 25,
+      "asset_ids": [
+        11
+      ],
+      "rows_raw": 54712,
+      "rows_retained": 54712,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 6,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6
+      }
+    },
+    {
+      "file_name": "26.csv",
+      "event_id": 26,
+      "asset_ids": [
+        0
+      ],
+      "rows_raw": 53702,
+      "rows_retained": 53702,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 27,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 10,
+        "sensor_13_avg": 17
+      }
+    },
+    {
+      "file_name": "38.csv",
+      "event_id": 38,
+      "asset_ids": [
+        13
+      ],
+      "rows_raw": 54835,
+      "rows_retained": 54835,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 4,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 4
+      }
+    },
+    {
+      "file_name": "40.csv",
+      "event_id": 40,
+      "asset_ids": [
+        10
+      ],
+      "rows_raw": 56158,
+      "rows_retained": 56158,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 4,
+      "missing_interpolated": 4,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 834,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 142,
+        "sensor_14_avg": 692
+      }
+    },
+    {
+      "file_name": "42.csv",
+      "event_id": 42,
+      "asset_ids": [
+        10
+      ],
+      "rows_raw": 53886,
+      "rows_retained": 53886,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 6,
+      "missing_interpolated": 6,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 834,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 142,
+        "sensor_14_avg": 692
+      }
+    },
+    {
+      "file_name": "45.csv",
+      "event_id": 45,
+      "asset_ids": [
+        13
+      ],
+      "rows_raw": 53739,
+      "rows_retained": 53739,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 4,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 4
+      }
+    },
+    {
+      "file_name": "51.csv",
+      "event_id": 51,
+      "asset_ids": [
+        21
+      ],
+      "rows_raw": 54436,
+      "rows_retained": 54436,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 90,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 90,
+        "sensor_14_avg": 90,
+        "sensor_15_avg": 90,
+        "sensor_16_avg": 90,
+        "sensor_17_avg": 90
+      }
+    },
+    {
+      "file_name": "68.csv",
+      "event_id": 68,
+      "asset_ids": [
+        11
+      ],
+      "rows_raw": 54358,
+      "rows_retained": 54358,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 6,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6
+      }
+    },
+    {
+      "file_name": "69.csv",
+      "event_id": 69,
+      "asset_ids": [
+        11
+      ],
+      "rows_raw": 54813,
+      "rows_retained": 54813,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 6,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6
+      }
+    },
+    {
+      "file_name": "71.csv",
+      "event_id": 71,
+      "asset_ids": [
+        0
+      ],
+      "rows_raw": 54744,
+      "rows_retained": 54744,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 9,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6,
+        "sensor_14_avg": 3
+      }
+    },
+    {
+      "file_name": "72.csv",
+      "event_id": 72,
+      "asset_ids": [
+        21
+      ],
+      "rows_raw": 54082,
+      "rows_retained": 54082,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 90,
+      "extreme_physical_flag_columns": {
+        "sensor_13_avg": 90,
+        "sensor_14_avg": 90,
+        "sensor_15_avg": 90,
+        "sensor_16_avg": 90,
+        "sensor_17_avg": 90
+      }
+    },
+    {
+      "file_name": "73.csv",
+      "event_id": 73,
+      "asset_ids": [
+        0
+      ],
+      "rows_raw": 54042,
+      "rows_retained": 54042,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 6,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6
+      }
+    },
+    {
+      "file_name": "84.csv",
+      "event_id": 84,
+      "asset_ids": [
+        13
+      ],
+      "rows_raw": 53772,
+      "rows_retained": 53772,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 2,
+      "missing_interpolated": 2,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 7,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 7
+      }
+    },
+    {
+      "file_name": "92.csv",
+      "event_id": 92,
+      "asset_ids": [
+        11
+      ],
+      "rows_raw": 54067,
+      "rows_retained": 54067,
+      "exact_duplicates_removed": 0,
+      "invalid_timestamps_removed": 0,
+      "inf_replaced": 0,
+      "missing_before_interp": 0,
+      "missing_interpolated": 0,
+      "missing_remaining": 0,
+      "extreme_physical_flag_rows": 6,
+      "extreme_physical_flag_columns": {
+        "wind_speed_3_max": 6
+      }
+    }
+  ]
+}
